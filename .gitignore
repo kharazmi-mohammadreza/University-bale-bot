@@ -27,6 +27,10 @@ result.csv
 Thumbs.db
 desktop.ini
 
-# IDE
-.vscode/
-.idea/
+# Large/binary artifacts (keep repo clean)
+RAG/*.rar
+RAG/*.doc
+RAG/*.docx
+RAG/*.xlsx
+# Keep structured FAQ data in repo
+!RAG/faq_structured.json
