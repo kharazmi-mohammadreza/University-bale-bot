@@ -56,7 +56,7 @@ KNTU-bot/
 
 ```bash
 # 1) کلون مخزن
-git clone https://github.com/<USERNAME>/KNTU-bot.git
+git clone https://github.com/kharazmi-mohammadreza/KNTU-bot.git
 cd KNTU-bot
 
 # 2) ساخت محیط مجازی (پیشنهادی)
