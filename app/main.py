@@ -19,6 +19,10 @@ from app.handlers import (
     question_handler,
 )
 
+from app.utils.logger import PIIRedactionFilter
+from app.middlewares.rate_limit import RateLimitMiddleware
+from app.middlewares.sqlite_storage import SqliteStorage
+
 # Import salary routers from RAG directly
 import sys
 RAG_PATH = str(settings.rag_dir)
@@ -34,6 +38,8 @@ try:
 except Exception:
     staff_salary_router = None
 
+# Configure logging with PII redaction (SEC-07)
+pii_filter = PIIRedactionFilter()
 logging.basicConfig(
     level=getattr(logging, settings.log_level, logging.INFO),
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
@@ -42,6 +48,12 @@ logging.basicConfig(
         logging.FileHandler("app.log", encoding="utf-8"),
     ],
 )
+# Attach filter to all handlers
+for handler in logging.getLogger().handlers:
+    handler.addFilter(pii_filter)
+# Also apply to our named logger
+logging.getLogger("helpdesk-bot").addFilter(pii_filter)
+
 logger = logging.getLogger("helpdesk-bot")
 
 
@@ -58,9 +70,20 @@ async def main() -> None:
         default=DefaultBotProperties(parse_mode=ParseMode.HTML),
     )
     logger.info("Using Bot API base: %s", settings.bot_api_base)
-    storage = MemoryStorage()
+    # OBS-04: persistent FSM storage so in-progress flows survive restarts.
+    # Falls back to MemoryStorage if the DB file cannot be created.
+    try:
+        storage = SqliteStorage(settings.db_path.with_name("fsm_state.db"))
+    except Exception:
+        logger.warning("Persistent storage unavailable; falling back to MemoryStorage")
+        storage = MemoryStorage()
     # Inject db into handler context via workflow_data
     dp = Dispatcher(storage=storage, db=db)
+
+    # OBS-02/OBS-03: global per-user rate limiting.
+    rate_limiter = RateLimitMiddleware()
+    dp.message.middleware(rate_limiter)
+    dp.callback_query.middleware(rate_limiter)
 
     dp.include_router(main_menu_handler.router)
     dp.include_router(faq_handler.router)

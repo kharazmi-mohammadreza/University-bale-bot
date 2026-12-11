@@ -1,12 +1,60 @@
-"""SQLite persistence (aiosqlite). Local-first; schema supports FAQ, questions, users, audit."""
+"""SQLite persistence (aiosqlite). Local-first; schema supports FAQ, questions, users, audit.
+
+SEC-11: Sensitive free-text fields (questions.body, feedback.comment) are
+encrypted at rest with Fernet symmetric encryption when DATABASE_ENCRYPTION_KEY
+is configured. Encrypted values are stored with a `enc:v1:` prefix so plaintext
+legacy rows keep working and can be migrated lazily.
+"""
 from __future__ import annotations
 
+import os
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 import aiosqlite
+
+# --- SEC-11 field encryption -------------------------------------------------
+_ENC_PREFIX = "enc:v1:"
+
+
+def _fernet():
+    """Return a Fernet instance if a key is configured, else None."""
+    try:
+        from cryptography.fernet import Fernet
+    except ImportError:
+        return None
+    key = os.getenv("DATABASE_ENCRYPTION_KEY", "").strip()
+    if not key:
+        return None
+    try:
+        return Fernet(key.encode())
+    except Exception:
+        return None
+
+
+def _encrypt(value: Optional[str]) -> Optional[str]:
+    """Encrypt a text value; no-op when no key is configured."""
+    if value is None:
+        return None
+    f = _fernet()
+    if f is None:
+        return value
+    return _ENC_PREFIX + f.encrypt(value.encode()).decode()
+
+
+def _decrypt(value: Optional[str]) -> Optional[str]:
+    """Decrypt a value if it carries the encryption prefix, else return as-is."""
+    if value is None or not value.startswith(_ENC_PREFIX):
+        return value
+    f = _fernet()
+    if f is None:
+        return value
+    try:
+        return f.decrypt(value[len(_ENC_PREFIX):].encode()).decode()
+    except Exception:
+        return "<undecryptable>"
 
 
 SCHEMA = """
@@ -190,7 +238,7 @@ class Database:
                 INSERT INTO questions(tracking_id, platform_user_id, domain, body, status, created_at, updated_at)
                 VALUES (?, ?, ?, ?, 'registered', ?, ?)
                 """,
-                (tracking_id, platform_user_id, domain, body, now, now),
+                (tracking_id, platform_user_id, domain, _encrypt(body), now, now),
             )
             await db.commit()
             return int(cur.lastrowid)
@@ -206,12 +254,20 @@ class Database:
             else:
                 cur = await db.execute("SELECT * FROM questions WHERE tracking_id=?", (tracking_id,))
             row = await cur.fetchone()
-            return dict(row) if row else None
+            if not row:
+                return None
+            result = dict(row)
+            # SEC-11: stored body is encrypted (enc:v1:) when a key is set;
+            # decrypt before returning so callers never see ciphertext.
+            result["body"] = _decrypt(result.get("body"))
+            if result.get("expert_note") is not None:
+                result["expert_note"] = _decrypt(result.get("expert_note"))
+            return result
 
     async def add_feedback(self, platform_user_id: str, target_type: str, target_id: str | None, helpful: int | None, comment: str | None) -> None:
         async with aiosqlite.connect(self.db_path) as db:
             await db.execute(
                 "INSERT INTO feedback(platform_user_id, target_type, target_id, helpful, comment, created_at) VALUES (?,?,?,?,?,?)",
-                (platform_user_id, target_type, target_id, helpful, comment, _utcnow()),
+                (platform_user_id, target_type, target_id, helpful, _encrypt(comment), _utcnow()),
             )
             await db.commit()

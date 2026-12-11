@@ -12,6 +12,16 @@ logger = logging.getLogger("helpdesk-bot")
 
 router = Router(name="question")
 
+# Single source of truth for valid question domains.
+# SEC-08: callback data is attacker-controllable; only these values are accepted.
+QUESTION_DOMAINS: dict[str, str] = {
+    "non-faculty": "کارگزینی غیرهیات علمی",
+    "faculty": "کارگزینی هیئت علمی",
+    "retirement": "امور بازنشستگی",
+    "welfare": "امور رفاه",
+    "attendance": "حضور و غیاب",
+}
+
 
 class QuestionStates(StatesGroup):
     choosing_domain = State()
@@ -20,19 +30,12 @@ class QuestionStates(StatesGroup):
 
 async def question_start_handler(message: Message, state: FSMContext) -> None:
     """Start question submission flow."""
-    domains = [
-        ("کارگزینی غیرهیات علمی", "non-faculty"),
-        ("کارگزینی هیئت علمی", "faculty"),
-        ("امور بازنشستگی", "retirement"),
-        ("امور رفاه", "welfare"),
-        ("حضور و غیاب", "attendance"),
-    ]
     keyboard = InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text=name, callback_data=f"qdomain:{domain}")]
-        for name, domain in domains
+        [InlineKeyboardButton(text=name, callback_data=f"qdomain:{code}")]
+        for code, name in QUESTION_DOMAINS.items()
     ])
     await state.set_state(QuestionStates.choosing_domain)
-    await message.answer("📝 لطفاً domaines سوال خود را انتخاب کنید:", reply_markup=keyboard)
+    await message.answer("📝 لطفاً domain سوال خود را انتخاب کنید:", reply_markup=keyboard)
 
 
 async def question_domain_callback(callback: CallbackQuery, state: FSMContext, db: Database) -> None:
@@ -42,6 +45,11 @@ async def question_domain_callback(callback: CallbackQuery, state: FSMContext, d
         await callback.answer()
         return
     domain = parts[1]
+    # SEC-08: reject any value not in the server-side allowlist.
+    if domain not in QUESTION_DOMAINS:
+        logger.warning("Rejected qdomain callback with unknown domain: %r", domain)
+        await callback.answer("❌ domain نامعتبر است.", show_alert=True)
+        return
     await state.update_data(domain=domain)
     await state.set_state(QuestionStates.entering_body)
     await callback.message.answer("✍️ لطفاً سوال خود را بنویسید:")

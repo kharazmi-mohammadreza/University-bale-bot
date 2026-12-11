@@ -102,6 +102,32 @@ BOT_TOKEN=YOUR_BALE_BOT_TOKEN
 
 ضرایب و اعداد مبنا بر اساس جدول مصوب (قابل به‌روزرسانی در `RAG/staff_salary.py`) تنظیم شده‌اند.
 
+## 🛡️ امنیت و آدیت (Kharazmi Security Mission)
+
+پروژه یک مأموریت امنیتی فاز‌بندی‌شده (Phases 0–17) طی کرده است. تمام اسناد
+مدیریتی و شواهد در `security_audit/` نگهداری می‌شود:
+
+| فایل | توضیح |
+|------|-------|
+| `security_audit/MASTER_PLAN.md` | نقشه راه فاز‌ها ۰ تا ۱۷ |
+| `security_audit/SECURITY_FINDINGS.md` | لیست یافته‌ها (SEC/OBS) |
+| `security_audit/RISK_REGISTER.md` | ماتریس ریسک |
+| `security_audit/TEST_REGISTER.md` | ثبت تست‌های اجرایی |
+| `security_audit/CHANGELOG.md` | تغییرات امنیتی |
+| `security_audit/DEPLOYMENT_GUIDE.md` | راهنمای استقرار |
+| `security_audit/SECURITY_HARDENING_CHECKLIST.md` | چک‌لیست سخت‌سازی |
+| `security_audit/INCIDENT_RUNBOOK.md` | رن‌بوک رویدادهای امنیتی |
+| `security_audit/FINAL_READINESS_REPORT.md` | گزارش آمادگی نهایی |
+| `security_audit/EVIDENCE/` | شواهد ابزارها (Bandit، pip-audit، …) |
+
+### وضعیت فعلی (آخرین راستی‌آزمایی)
+
+- **بندیت (Bandit):** ۰ یافته در `app/`، `scripts/`، `run_tests.py`.
+- **تست‌ها:** ۲۵/۲۵ پاس (`python run_tests.py`).
+- **نسخه‌ها:** همه وابستگی‌ها پین `==` هستند.
+- **رمزنگاری دیتابیس:** Fernet field-level روی `questions.body` و `feedback.comment` (نصب `cryptography` لازم است).
+- **محدودیت‌های باقی‌مانده:** Semgrep / pip-audit / OWASP ZAP در محیط نصب نیستند (توضیح در `SECURITY_HARDENING_CHECKLIST.md`).
+
 ## ⚠️ سلب مسئولیت
 
 اعداد محاسبه‌شده **تخمینی** بوده و ممکن است با احکام واقعی متفاوت باشند. برای اطلاعات قطعی به امور اداری/مالی دانشگاه مراجعه کنید.

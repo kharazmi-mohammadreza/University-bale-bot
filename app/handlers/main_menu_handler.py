@@ -122,8 +122,8 @@ async def callback_handler(callback: CallbackQuery, db: Database) -> None:
         logger.warning("callback_handler error for %s: %s", callback_data, exc)
         try:
             await callback.answer("خطا در پردازش درخواست.", show_alert=False)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning("Failed to send error callback answer for %s: %s", callback_data, exc)
 
 # Register handlers
 router.message.register(start_handler, Command("start"))
