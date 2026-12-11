@@ -7,7 +7,15 @@ Phase 17: Final Readiness Report (COMPLETE) — Mission closed.
 All phases 0–17 complete. Final report issued with APPROVED verdict.
 
 ## Next Exact Action:
-Operator actions before production: (1) set `DATABASE_ENCRYPTION_KEY` in `.env`, (2) `git push --force origin main` after confirmation (clean remote), (3) run bot once (`python run.py`) to verify live Bale connectivity.
+Operator actions before production: (1) set `DATABASE_ENCRYPTION_KEY` in `.env`, (2) `git push origin main` for incremental updates, (3) run bot once (`python -m app.main`) to verify live Bale connectivity.
+
+## GitHub Push Status:
+- **Repository:** `kharazmi-mohammadreza/KNTU-bot` (private)
+- **Created via:** GitHub REST API (`POST /user/repos`)
+- **First push:** `git push --force origin main` → commit `5492cfd` (Phases 0–17)
+- **Latest commit:** `ca11eb5` — bilingual README, HANDOFF.md, GitHub Actions CI
+- **Remote HEAD == Local HEAD:** ✅ `ca11eb5`
+- **Default branch:** `main`
 
 ## Completed Tasks:
 - [x] Phase 1: Threat modeling and requirements analysis.
