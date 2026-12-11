@@ -36,8 +36,8 @@
 ### 🚀 راه‌اندازی سریع
 ```bash
 # 1) کلون
-git clone https://github.com/kharazmi-mohammadreza/KNTU-bot.git
-cd KNTU-bot
+git clone https://github.com/kharazmi-mohammadreza/University-bale-bot.git
+cd University-bale-bot
 
 # 2) محیط مجازی
 python -m venv .venv
@@ -142,8 +142,8 @@ KNTU-bot/
 
 ### 🚀 Quick Start
 ```bash
-git clone https://github.com/kharazmi-mohammadreza/KNTU-bot.git
-cd KNTU-bot
+git clone https://github.com/kharazmi-mohammadreza/University-bale-bot.git
+cd University-bale-bot
 python -m venv .venv && .venv\Scripts\activate    # Windows
 pip install -r requirements.txt
 cp .env.example .env                                # set BOT_TOKEN

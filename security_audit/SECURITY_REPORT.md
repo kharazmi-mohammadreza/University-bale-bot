@@ -1,7 +1,7 @@
 # Security Audit Report — KNTU University Smart Helpdesk Bot (Bale)
 
 **Project:** KNTU University Smart Helpdesk Bot (Bale Messenger)
-**Repository:** `https://github.com/kharazmi-mohammadreza/KNTU-bot`
+**Repository:** `https://github.com/kharazmi-mohammadreza/University-bale-bot`
 **Audit Period:** December 2026
 **Status:** ✅ **APPROVED — READY FOR PRODUCTION**
 **Auditor:** Kharazmi AI Company (internal security team)
