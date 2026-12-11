@@ -94,24 +94,29 @@ KNTU-bot/
 ```
 
 ### 🛡️ امنیت و آدیت (Kharazmi Security Mission)
-این پروژه یک مأموریت امنیتی **فازبندی‌شده (Phases 0–17)** را کامل طی کرده است. تمام اسناد و شواهد در پوشه [`security_audit/`](security_audit/) قرار دارد.
+این پروژه یک مأموریت امنیتی **فازبندی‌شده (Phases 0–17)** را کامل طی کرده است. تمام اسناد و شواهد در پوشه [`security_audit/`](security_audit/) قرار دارد. **گزارش کامل و یکپارچه:** [`SECURITY_REPORT.md`](security_audit/SECURITY_REPORT.md)
 
 - **وضعیت:** ✅ **APPROVED — READY FOR PRODUCTION**
 - **تست‌ها:** ۲۵/۲۵ پاس (`python run_tests.py`)
-- **Bandit:** ۰ یافته
+- **Bandit:** ۰ یافته (۱٬۳۵۱ خط کد)
+- **OWASP ZAP 2.17.1:** اسکن داینامیک فعال اجرا شد — **۲۱ هشدار، ۰ High/Critical** (هیچ SQLi/CMD/XSS/عبور از احراز هویت)
 - **رمزنگاری:** Fernet روی `questions.body` و `feedback.comment` (پیشوند `enc:v1:`)
-- **محدودیت‌ها:** OWASP ZAP / Semgrep / pip-audit در محیط لوکال نصب نبودند؛ تست داینامیک محلی جایگزین شد.
+- **محدودیت‌ها:** Semgrep / pip-audit در محیط لوکال نصب نبودند (Bandit و ZAP اجرا شدند)؛ هندلرهای callback ادمین (SEC-12/13) خارج از scope.
+
+> 📊 **۲۱ هشدار ZAP:** ۳ مورد Medium (هدرهای وب X-Frame-Options/CSP/CSRF — فقط روی هرینس HTTP موقت، ربات بله سرور وب ندارد)، ۵ مورد Low (لو رفتن نسخه در هدر `Server`)، ۱۳ مورد Informational (User-Agent fuzzer + `user_id` در URL). **هیچ آسیب‌پذیری کدی قابل بهره‌برداری یافت نشد.**
 
 | سند | توضیح |
 |-----|-------|
+| [`SECURITY_REPORT.md`](security_audit/SECURITY_REPORT.md) | **گزارش کامل و یکپارچه امنیتی (این گزارش)** |
 | [`MASTER_PLAN.md`](security_audit/MASTER_PLAN.md) | نقشه راه ۱۷ فاز |
 | [`FINAL_READINESS_REPORT.md`](security_audit/FINAL_READINESS_REPORT.md) | گزارش آمادگی نهایی |
+| [`SECURITY_FINDINGS.md`](security_audit/SECURITY_FINDINGS.md) | یافته‌های فازبه‌فاز (شامل ZAP) |
 | [`RISK_REGISTER.md`](security_audit/RISK_REGISTER.md) | ماتریس ریسک |
 | [`TEST_REGISTER.md`](security_audit/TEST_REGISTER.md) | ثبت تست‌ها |
 | [`CHANGELOG.md`](security_audit/CHANGELOG.md) | تاریخچه تغییرات |
 | [`DEPLOYMENT_GUIDE.md`](security_audit/DEPLOYMENT_GUIDE.md) | راهنمای استقرار |
 | [`INCIDENT_RUNBOOK.md`](security_audit/INCIDENT_RUNBOOK.md) | رن‌بوک رویداد |
-| [`EVIDENCE/`](security_audit/EVIDENCE/) | شواهد ابزارها |
+| [`EVIDENCE/`](security_audit/EVIDENCE/) | شواهد ابزارها (Bandit JSON + ZAP HTML/JSON) |
 
 ### 🔁 ادامهٔ کار (Checkpoint)
 برای ادامهٔ پروژه پس از تغییر مدل یا پایان توکن، فایل [`HANDOFF.md`](HANDOFF.md) را بخوان؛ شامل چک‌پوینت دقیق، نقشه مرحله‌به‌مرحله و اقدامات بعدی (به هر دو زبان) است.
@@ -159,14 +164,17 @@ DATABASE_ENCRYPTION_KEY=
 > ⚠️ **Never commit `.env`.** It is listed in `.gitignore`.
 
 ### 🛡️ Security Audit (Phases 0–17)
-This project completed a phased security mission. All evidence is in [`security_audit/`](security_audit/).
+This project completed a phased security mission. All evidence is in [`security_audit/`](security_audit/). **Full consolidated report:** [`SECURITY_REPORT.md`](security_audit/SECURITY_REPORT.md)
 - **Status:** ✅ **APPROVED — READY FOR PRODUCTION**
 - **Tests:** 25/25 passing (`python run_tests.py`)
-- **Bandit:** 0 findings
+- **Bandit:** 0 findings (1,351 LOC scanned)
+- **OWASP ZAP 2.17.1:** active dynamic scan executed — **21 alerts, 0 High/Critical** (no SQLi/CMD/XSS/auth bypass)
 - **Encryption:** Fernet on `questions.body` & `feedback.comment` (`enc:v1:` prefix)
-- **Local limitations:** OWASP ZAP / Semgrep / pip-audit were not installed; local dynamic tests substituted.
+- **Local limitations:** Semgrep / pip-audit were not installed (Bandit & ZAP were executed); admin callback handlers (SEC-12/13) out of scope.
 
-See [`FINAL_READINESS_REPORT.md`](security_audit/FINAL_READINESS_REPORT.md) and [`HANDOFF.md`](HANDOFF.md) for the full state & continuation plan.
+> 📊 **21 ZAP alerts:** 3 Medium (web headers X-Frame-Options/CSP/CSRF — only on the synthetic HTTP harness; the Bale bot has no web server), 5 Low (version leak in `Server` header), 13 Informational (User-Agent fuzzer + `user_id` in URL). **No exploitable code vulnerability was found.**
+
+See [`SECURITY_REPORT.md`](security_audit/SECURITY_REPORT.md), [`FINAL_READINESS_REPORT.md`](security_audit/FINAL_READINESS_REPORT.md) and [`HANDOFF.md`](HANDOFF.md) for the full state & continuation plan.
 
 ---
 

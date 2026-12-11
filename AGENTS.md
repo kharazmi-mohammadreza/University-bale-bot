@@ -38,7 +38,7 @@ python3 -m bandit -q -r app scripts run_tests.py  # Expected: exit 0
 | `security_audit/EVIDENCE/` | Tool outputs (Bandit JSON, pip-audit, etc.) |
 
 ### Known Limitations (Documented, Not Defects)
-1. OWASP ZAP / Semgrep / pip-audit not installed locally → local dynamic tests used instead
+1. Semgrep / pip-audit not installed locally (Bandit and real OWASP ZAP 2.17.1 dynamic scanning WERE executed)
 2. Admin callback handlers (SEC-12/SEC-13) deferred — out of scope for this mission
 3. `DATABASE_ENCRYPTION_KEY` must be set in `.env` for SEC-11 active encryption; otherwise no-op
 
