@@ -63,8 +63,14 @@ def _run_one(module_name: str) -> Tuple[int, int, str]:
 def main() -> int:
     total_passed = total_failed = 0
     report_lines = ["University Security-Audit Test Runner", "=" * 50]
+    modules = _discover_modules()
 
-    for module_name, _ in _discover_modules():
+    if not modules:
+        report_lines.append("NO TEST MODULES DISCOVERED — refusing to report success.")
+        print("\\n".join(report_lines))
+        return 2
+
+    for module_name, _ in modules:
         p, f, text = _run_one(module_name)
         total_passed += p
         total_failed += f
