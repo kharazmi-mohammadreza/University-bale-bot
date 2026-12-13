@@ -201,3 +201,10 @@ Distributed under the **MIT** License — see [`LICENSE`](LICENSE).
 **Made with 🛡️ — Security-audited · Test-verified · Staging-ready**
 
 </div>
+
+
+---
+
+<p align="center">
+  <sub>Built by <b>Mohammadreza Kharazmi</b> — <a href="https://github.com/kharazmi-mohammadreza">XWORAZMI</a> · AI Specialist · AI-Assisted Software Development · Cybersecurity &amp; Network Security</sub>
+</p>
