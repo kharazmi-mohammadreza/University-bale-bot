@@ -8,7 +8,7 @@
 [![Python](https://img.shields.io/badge/python-3.12-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![aiogram](https://img.shields.io/badge/aiogram-3.31-2C5BB4?logo=telegram&logoColor=white)](https://docs.aiogram.dev/)
 [![Security](https://img.shields.io/badge/security-audited-success)](security_audit/FINAL_READINESS_REPORT.md)
-[![Tests](https://img.shields.io/badge/tests-0%20modules-brightgreen)](run_tests.py)
+[![Tests](https://img.shields.io/badge/tests-no%20test%20modules-lightgrey)](run_tests.py)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![Status](https://img.shields.io/badge/status-staging--ready-yellow)](security_audit/FINAL_READINESS_REPORT.md)
 
@@ -31,7 +31,7 @@
 | 💬 **سوالات متداول (FAQ)** | پاسخ خودکار به پرسش‌های رایج از بانک داده ساختاریافته |
 | 📝 **ثبت سوال** | ارسال پرسش به کارشناس با شماره پیگیری |
 | ⌨️ **منوی تعاملی** | کیبورد اینلاین با ناوبری ساده و دکمه بازگشت |
-| 🛡️ **زیرساخت امن** | رمزنگاری داده، محدودیت نرخ، مخفی‌سازی PII، پشتیبان‌گیری |
+| 🛡️ **کنترل‌های امنیتی** | محدودیت نرخ، مخفی‌سازی PII، پشتیبان‌گیری؛ رمزنگاری فقط در صورت تنظیم کلید فعال است |
 
 ### 🚀 راه‌اندازی سریع
 ```bash
@@ -41,8 +41,10 @@ cd University-bale-bot
 
 # 2) محیط مجازی
 python -m venv .venv
-# ویندوز:
-.venv\Scripts\Activate.ps1
+# ویندوز (PowerShell):
+.\.venv\Scripts\Activate.ps1
+# ویندوز (Command Prompt):
+.venv\Scripts\activate.bat
 # لینوکس/مک:
 source .venv/bin/activate
 
@@ -96,8 +98,8 @@ University-bot/
 این پروژه یک مأموریت امنیتی **فازبندی‌شده (Phases 0–17)** را کامل طی کرده است. تمام اسناد و شواهد در پوشه [`security_audit/`](security_audit/) قرار دارد. **گزارش کامل و یکپارچه:** [`SECURITY_REPORT.md`](security_audit/SECURITY_REPORT.md)
 
 - **وضعیت:** ✅ **READY FOR STAGING (open items documented)**
-- **تست‌ها:** مجموعهٔ تست با `run_tests.py` در دسترس است
-- **Bandit:** ۰ یافته (۱٬۳۵۱ خط کد)
+- **تست‌ها:** در نسخهٔ عمومی فعلی پوشهٔ `tests/` و ماژول تست وجود ندارد؛ بنابراین نتیجهٔ آزمون فعلی قابل گزارش نیست. اجرای `run_tests.py` در نبود تست باید با کد غیرصفر متوقف شود.
+- **Bandit:** گزارش تاریخیِ ۰ یافته در ۱٬۳۵۱ خط کد؛ در این بازبینی دوباره اجرا نشده است.
 - **OWASP ZAP 2.17.1:** اسکن داینامیک فعال اجرا شد — **۲۱ هشدار، ۰ High/Critical** (هیچ SQLi/CMD/XSS/عبور از احراز هویت)
 - **رمزنگاری:** Fernet روی `questions.body` و `feedback.comment` (پیشوند `enc:v1:`)
 - **محدودیت‌ها:** Semgrep / pip-audit در محیط لوکال نصب نبودند (Bandit و ZAP اجرا شدند)؛ هندلرهای callback ادمین (SEC-12/13) خارج از scope.
@@ -137,7 +139,7 @@ University-bot/
 | 💬 **FAQ** | Auto-answers common questions from structured data |
 | 📝 **Submit question** | Send a question to an expert with a tracking ID |
 | ⌨️ **Interactive menu** | Inline keyboard with simple navigation & back button |
-| 🛡️ **Secure infrastructure** | DB encryption, rate limiting, PII redaction, backups |
+| 🛡️ **Security controls** | Rate limiting, PII redaction and backups; DB encryption is active only when its key is configured |
 
 ### 🚀 Quick Start
 ```bash
@@ -171,8 +173,8 @@ DATABASE_ENCRYPTION_KEY=
 ### 🛡️ Security Audit (Phases 0–17)
 This project completed a phased security mission. All evidence is in [`security_audit/`](security_audit/). **Full consolidated report:** [`SECURITY_REPORT.md`](security_audit/SECURITY_REPORT.md)
 - **Status:** ✅ **READY FOR STAGING (open items documented)**
-- **Tests:** test suite available via `run_tests.py` (0 test modules in current tree — tests deleted in commit 7412370)
-- **Bandit:** 0 findings (1,351 LOC scanned)
+- **Tests:** no test modules are present in the current public tree (removed in commit `7412370`). Historical test counts are not reproducible from this checkout.
+- **Bandit:** historical evidence reports 0 findings across 1,351 LOC; not rerun in this review.
 - **OWASP ZAP 2.17.1:** active dynamic scan executed — **21 alerts, 0 High/Critical** (no SQLi/CMD/XSS/auth bypass)
 - **Encryption:** Fernet on `questions.body` & `feedback.comment` (`enc:v1:` prefix)
 - **Local limitations:** Semgrep / pip-audit were not installed (Bandit & ZAP were executed); admin callback handlers (SEC-12/13) out of scope.
@@ -184,9 +186,9 @@ See [`SECURITY_REPORT.md`](security_audit/SECURITY_REPORT.md), [`FINAL_READINESS
 ---
 
 ## 🧮 Salary Calculation / محاسبه حقوق
-The bot implements a configurable salary calculation engine for university staff and faculty, based on approved institutional rules and formulas. The specific calculation parameters and coefficients are maintained in the RAG data files and are not reproduced here.
+The bot includes a configurable calculation engine. Its sample parameters are not an official payroll source and must be independently validated before any real-world use. Do not publish institution-specific rules or source spreadsheets without explicit authorization.
 
-محاسبات حقوق و مزایا بر اساس فرمول‌های مصوب دانشگاه انجام می‌شود؛ ضرایب و پارامترهای محاسباتی در فایل‌های داده RAG نگهداری می‌شوند.
+این پروژه یک موتور محاسباتی قابل پیکربندی دارد. پارامترهای نمونه، مرجع رسمی پرداخت حقوق نیستند و پیش از هر استفاده واقعی باید مستقلاً اعتبارسنجی شوند. قواعد داخلی یا فایل‌های منبع سازمانی را بدون مجوز صریح منتشر نکنید.
 
 ## ⚠️ Disclaimer / سلب مسئولیت
 اعداد محاسبه‌شده **تخمینی** است و ممکن است با احکام واقعی تفاوت داشته باشد. برای اطلاعات قطعی به امور اداری/مالی دانشگاه مراجعه کنید.
@@ -197,7 +199,7 @@ Distributed under the **MIT** License — see [`LICENSE`](LICENSE).
 
 <div align="center">
 
-**Made with 🛡️ — Security-audited · Test-verified · Staging-ready**
+**Security review documented · Scope and limitations disclosed · Staging-oriented**
 
 </div>
 
@@ -205,5 +207,5 @@ Distributed under the **MIT** License — see [`LICENSE`](LICENSE).
 ---
 
 <p align="center">
-  <sub>Built by <b>Mohammadreza Kharazmi</b> — <a href="https://github.com/kharazmi-mohammadreza">XWORAZMI</a> · AI Specialist · AI-Assisted Software Development · Cybersecurity &amp; Network Security</sub>
+  <sub>Built by <b>Mohammadreza Kharazmi</b> — <a href="https://github.com/kharazmi-mohammadreza">XWORAZMI</a> · AI-Assisted Software Development · Python · AI Systems · Security Learning</sub>
 </p>
