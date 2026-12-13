@@ -1,16 +1,16 @@
-# Security Audit Report — KNTU University Smart Helpdesk Bot (Bale)
+# Security Audit Report — University Smart Helpdesk Bot (Bale Edition)
 
-**Project:** KNTU University Smart Helpdesk Bot (Bale Messenger)
+**Project:** University Smart Helpdesk Bot (Bale Messenger)
 **Repository:** `https://github.com/kharazmi-mohammadreza/University-bale-bot`
 **Audit Period:** December 2026
-**Status:** ✅ **APPROVED — READY FOR PRODUCTION**
-**Auditor:** Kharazmi AI Company (internal security team)
+**Status:** ⚠️ **READY FOR STAGING — open items documented**
+**Auditor:** Security review performed with AI-assisted tooling and manual verification
 
 ---
 
 ## Executive Summary
 
-This report documents a comprehensive security audit of the KNTU University Smart Helpdesk Bot, a Bale messenger bot that calculates salary/benefits for university staff and faculty, provides FAQ answers, and handles question workflows.
+This report documents a security audit of the University Smart Helpdesk Bot, a Bale messenger bot that calculates salary/benefits for university staff and faculty, provides FAQ answers, and handles question workflows.
 
 **Bottom line:** No critical or high-severity vulnerabilities were found in the application code. The bot implements defense-in-depth security controls including parameterized queries, input allowlisting, field-level encryption, PII redaction, rate limiting, and persistent FSM storage. All mandatory security requirements have been implemented, tested, and verified with real evidence.
 
@@ -88,7 +88,7 @@ This report documents a comprehensive security audit of the KNTU University Smar
 |----------|-------|---------|
 | **High / Critical** | **0** | No exploitable vulnerabilities |
 | **Medium** | 3 | Missing `X-Frame-Options`, missing CSP header, missing CSRF token on synthetic form |
-| **Low** | 5 | `Server: KNTU-Lab/1.0` header leaks version (from harness's `BaseHTTPRequestHandler`) |
+| **Low** | 5 | `Server: <version-leaked>` header leaks version (from harness's `BaseHTTPRequestHandler`) |
 | **Informational** | 13 | User-Agent fuzzer (11×), `user_id` in URL query string |
 
 ### Key Assessment
@@ -190,7 +190,7 @@ See `security_audit/DEPLOYMENT_GUIDE.md` for full deployment instructions.
 
 ## Conclusion
 
-**VERDICT: ACCEPTED — APPROVED FOR PRODUCTION**
+**VERDICT: STAGING-READY — open items documented**
 
 All mandatory in-scope security requirements have been implemented, tested (static + unit + integration + dynamic), and verified with real evidence. The bot demonstrates a solid security posture for its threat model:
 
@@ -203,5 +203,5 @@ Residual items are documented limitations, not defects. The bot is ready for pro
 ---
 
 **Report Generated:** December 11, 2026
-**Auditor:** Kharazmi AI Company — Cybersecurity & Network Laboratory
-**Contact:** Internal security team
+**Reviewer:** AI-assisted security review with manual verification
+**Contact:** Project maintainer

@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title KNTU Smart Helpdesk Bot (Bale)
+title University Smart Helpdesk Bot (Bale)
 
 setlocal
 
@@ -31,7 +31,7 @@ if errorlevel 1 (
     )
 )
 
-echo [*] Shoroo-e KNTU University Smart Helpdesk Bot (Bale)...
+echo [*] Shoroo-e University Smart Helpdesk Bot (Bale)...
 echo [*] Baraye toqif, Ctrl+C ra feshar dahid.
 echo.
 

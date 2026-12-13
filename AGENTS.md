@@ -1,10 +1,10 @@
-# AGENTS.md — KNTU University Bot Security Audit Project
+# AGENTS.md — University Smart Helpdesk Bot Security Audit Project
 
 ## Project Overview
-This is the KNTU University Smart Helpdesk Bot (Bale messenger). It calculates salary/benefits for university staff and faculty members, provides FAQ answers, and handles question workflows. Built with aiogram 3, SQLite, Python 3.12.
+This is the University Smart Helpdesk Bot (Bale messenger). It calculates salary/benefits for university staff and faculty members, provides FAQ answers, and handles question workflows. Built with aiogram 3, SQLite, Python 3.12.
 
 ## Security Mission — Phases 0–17 COMPLETE
-All security requirements implemented, tested, and documented. Status: **APPROVED — READY FOR PRODUCTION**.
+All security requirements implemented, tested, and documented. Status: ⚠️ **READY FOR STAGING — open items documented**.
 
 ### Quick Verification Commands
 ```bash
@@ -29,7 +29,7 @@ python3 -m bandit -q -r app scripts run_tests.py  # Expected: exit 0
 | `security_audit/MASTER_PLAN.md` | Phase-by-phase roadmap (Phases 0–17) |
 | `security_audit/CHECKPOINT.md` | Current progress snapshot |
 | `security_audit/CHANGELOG.md` | Detailed change history |
-| `security_audit/FINAL_READINESS_REPORT.md` | Final verdict: APPROVED |
+| `security_audit/FINAL_READINESS_REPORT.md` | Final verdict: STAGING-READY |
 | `security_audit/RISK_REGISTER.md` | Risk matrix post-remediation |
 | `security_audit/TEST_REGISTER.md` | All test IDs and results |
 | `security_audit/THREAT_MODEL.md` | STRIDE threat analysis |

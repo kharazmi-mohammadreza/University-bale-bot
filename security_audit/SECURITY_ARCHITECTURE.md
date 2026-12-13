@@ -15,7 +15,7 @@
 
 ## 2. Project File Map
 ```
-KNTU-bot/
+University-bot/
 ├── app/
 │   ├── main.py                # Entry point; bot init; router registration; start_polling
 │   ├── config.py              # Settings dataclass; loads .env; parses ADMIN_IDS

@@ -1,12 +1,12 @@
-# 📋 HANDOFF.md — KNTU University Smart Helpdesk Bot (Bale)
+# 📋 HANDOFF.md — University Smart Helpdesk Bot (Bale)
 
 ## 🎯 Current Status (2026-12-17)
 
 ✅ **Status**: Project completed and pushed to GitHub  
-**Repo**: `https://github.com/kharazmi-mohammadreza/University-bale-bot` (private)  
+**Repo**: `https://github.com/kharazmi-mohammadreza/University-bale-bot` (public)  
 **Branch**: `main` (default)  
-**Commit**: `5492cfd` — "KNTU security audit: Phases 0-17 complete"  
-**Status**: ✅ **APPROVED — READY FOR PRODUCTION**  
+**Commit**: `5492cfd` — "University security audit: Phases 0-17 complete"  
+**Status**: ⚠️ **READY FOR STAGING — open items documented**  
 **Last verification**: `python run_tests.py` → 25/25 PASS, Bandit 0 findings
 
 ---
@@ -130,7 +130,7 @@ cat security_audit/DEPLOYMENT_GUIDE.md
 ---
 
 **Project Status**: ✅ **COMPLETE**  
-**Security Audit**: ✅ **APPROVED**  
-**Readiness**: ✅ **PRODUCTION READY**  
+**Security Audit**: ⚠️ **REVIEWED — STAGING**  
+**Readiness**: ⚠️ **STAGING READY**  
 
 *For any questions, consult the documentation in `security_audit/` directory.*

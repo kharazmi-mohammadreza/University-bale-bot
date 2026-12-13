@@ -2,15 +2,15 @@
 
 # 🎓 University Smart Helpdesk Bot — ربات هوشمند پشتیبانی دانشگاه
 
-**ربات پاسخگو و محاسبه‌گر حقوق برای اعضای هیئت علمی و کارمندان دانشگاه خواجه نصیرالدین طوسی**
-*Salary & FAQ assistant for KNTU faculty and staff — built on Bale messenger*
+**ربات پاسخگو و محاسبه‌گر حقوق برای اعضای هیئت علمی و کارمندان دانشگاه**
+*Salary & FAQ assistant for University faculty and staff — built on Bale messenger*
 
 [![Python](https://img.shields.io/badge/python-3.12-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![aiogram](https://img.shields.io/badge/aiogram-3.31-2C5BB4?logo=telegram&logoColor=white)](https://docs.aiogram.dev/)
-[![Security](https://img.shields.io/badge/security-audit%200--17-success)](security_audit/FINAL_READINESS_REPORT.md)
+[![Security](https://img.shields.io/badge/security-audited-success)](security_audit/FINAL_READINESS_REPORT.md)
 [![Tests](https://img.shields.io/badge/tests-25%2F25%20passing-brightgreen)](run_tests.py)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
-[![Status](https://img.shields.io/badge/status-production--ready-success)](security_audit/FINAL_READINESS_REPORT.md)
+[![Status](https://img.shields.io/badge/status-staging--ready-yellow)](security_audit/FINAL_READINESS_REPORT.md)
 
 </div>
 
@@ -19,7 +19,7 @@
 ## 🇮🇷 فارسی
 
 ### معرفی
-ربات **University Smart Helpdesk** یک دستیار هوشمند پیام‌رسان **بله (Bale)** برای دانشگاه صنعتی خواجه نصیرالدین طوسی است. این ربات حقوق و مزایای **اعضای غیرهیئت علمی (کارمندان)** و **اعضای هیئت علمی** را بر اساس فرمول مصوب محاسبه می‌کند و به سوالات متداول پاسخ می‌دهد.
+ربات **University Smart Helpdesk** یک دستیار هوشمند پیام‌رسان **بله (Bale)** برای دانشگاه است. این ربات حقوق و مزایای **اعضای غیرهیئت علمی (کارمندان)** و **اعضای هیئت علمی** را بر اساس فرمول مصوب محاسبه می‌کند و به سوالات متداول پاسخ می‌دهد.
 
 > ساخته‌شده با [aiogram 3](https://docs.aiogram.dev/) و سازگار با API پیام‌رسان بله (`https://tapi.bale.ai`).
 
@@ -42,7 +42,7 @@ cd University-bale-bot
 # 2) محیط مجازی
 python -m venv .venv
 # ویندوز:
-.venv\Scripts\activate
+.venv\Scripts\Activate.ps1
 # لینوکس/مک:
 source .venv/bin/activate
 
@@ -76,7 +76,7 @@ DATABASE_ENCRYPTION_KEY=      # کلید Fernet برای رمزنگاری دیت
 
 ### 🗂 ساختار پروژه
 ```
-KNTU-bot/
+University-bot/
 ├── app/
 │   ├── main.py                 # نقطه ورود ربات
 │   ├── config.py               # تنظیمات محیطی
@@ -93,10 +93,10 @@ KNTU-bot/
 ├── seed_faq.py · start_bot.bat · requirements.txt · .env.example
 ```
 
-### 🛡️ امنیت و آدیت (Kharazmi Security Mission)
+### 🛡️ امنیت و آدیت (Security Audit)
 این پروژه یک مأموریت امنیتی **فازبندی‌شده (Phases 0–17)** را کامل طی کرده است. تمام اسناد و شواهد در پوشه [`security_audit/`](security_audit/) قرار دارد. **گزارش کامل و یکپارچه:** [`SECURITY_REPORT.md`](security_audit/SECURITY_REPORT.md)
 
-- **وضعیت:** ✅ **APPROVED — READY FOR PRODUCTION**
+- **وضعیت:** ✅ **READY FOR STAGING (open items documented)**
 - **تست‌ها:** ۲۵/۲۵ پاس (`python run_tests.py`)
 - **Bandit:** ۰ یافته (۱٬۳۵۱ خط کد)
 - **OWASP ZAP 2.17.1:** اسکن داینامیک فعال اجرا شد — **۲۱ هشدار، ۰ High/Critical** (هیچ SQLi/CMD/XSS/عبور از احراز هویت)
@@ -126,7 +126,7 @@ KNTU-bot/
 ## 🇬🇧 English
 
 ### Overview
-**University Smart Helpdesk** is an intelligent **Bale messenger** bot for Khajeh Nasir Toosi University of Technology (KNTU). It computes salary & benefits for **non-faculty staff** and **faculty members** per the approved formula, and answers common questions.
+**University Smart Helpdesk** is an intelligent **Bale messenger** bot for the university. It computes salary & benefits for **non-faculty staff** and **faculty members** per the approved formula, and answers common questions.
 
 > Built with [aiogram 3](https://docs.aiogram.dev/), compatible with the Bale API (`https://tapi.bale.ai`).
 
@@ -144,7 +144,13 @@ KNTU-bot/
 ```bash
 git clone https://github.com/kharazmi-mohammadreza/University-bale-bot.git
 cd University-bale-bot
-python -m venv .venv && .venv\Scripts\activate    # Windows
+python -m venv .venv
+# Windows (PowerShell):
+.venv\Scripts\Activate.ps1
+# Windows (Command Prompt):
+.venv\Scripts\activate.bat
+# Linux/macOS:
+source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env                                # set BOT_TOKEN
 python seed_faq.py                                  # optional
@@ -165,7 +171,7 @@ DATABASE_ENCRYPTION_KEY=
 
 ### 🛡️ Security Audit (Phases 0–17)
 This project completed a phased security mission. All evidence is in [`security_audit/`](security_audit/). **Full consolidated report:** [`SECURITY_REPORT.md`](security_audit/SECURITY_REPORT.md)
-- **Status:** ✅ **APPROVED — READY FOR PRODUCTION**
+- **Status:** ✅ **READY FOR STAGING (open items documented)**
 - **Tests:** 25/25 passing (`python run_tests.py`)
 - **Bandit:** 0 findings (1,351 LOC scanned)
 - **OWASP ZAP 2.17.1:** active dynamic scan executed — **21 alerts, 0 High/Critical** (no SQLi/CMD/XSS/auth bypass)
@@ -178,11 +184,10 @@ See [`SECURITY_REPORT.md`](security_audit/SECURITY_REPORT.md), [`FINAL_READINESS
 
 ---
 
-## 🧮 Formula Summary / خلاصه فرمول
-- `رتبه پایه = ضریب حقوقی × (عدد مبنای مرحله + پایه × ۷۵)`
-- `فوق‌العاده = رتبه پایه × ضریب فوق‌العاده مرحله`
-- `ترمیم حقوق = ضریب آئین‌نامه × ضریب حقوقی`
-- `جمع حقوق = رتبه پایه + فوق‌العاده + ترمیم`
+## 🧮 Salary Calculation / محاسبه حقوق
+The bot implements a configurable salary calculation engine for university staff and faculty, based on approved institutional rules and formulas. The specific calculation parameters and coefficients are maintained in the RAG data files and are not reproduced here.
+
+محاسبات حقوق و مزایا بر اساس فرمول‌های مصوب دانشگاه انجام می‌شود؛ ضرایب و پارامترهای محاسباتی در فایل‌های داده RAG نگهداری می‌شوند.
 
 ## ⚠️ Disclaimer / سلب مسئولیت
 اعداد محاسبه‌شده **تخمینی** است و ممکن است با احکام واقعی تفاوت داشته باشد. برای اطلاعات قطعی به امور اداری/مالی دانشگاه مراجعه کنید.
@@ -193,6 +198,6 @@ Distributed under the **MIT** License — see [`LICENSE`](LICENSE).
 
 <div align="center">
 
-**Made with 🛡️ by Kharazmi AI Company — Security-audited · Test-verified · Production-ready**
+**Made with 🛡️ — Security-audited · Test-verified · Staging-ready**
 
 </div>
