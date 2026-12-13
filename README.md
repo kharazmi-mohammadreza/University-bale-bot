@@ -7,7 +7,7 @@
 
 [![Python](https://img.shields.io/badge/python-3.12-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![aiogram](https://img.shields.io/badge/aiogram-3.31-2C5BB4?logo=telegram&logoColor=white)](https://docs.aiogram.dev/)
-[![Security](https://img.shields.io/badge/security-audited-success)](security_audit/FINAL_READINESS_REPORT.md)
+[![Security](https://img.shields.io/badge/security-scoped%20review-yellow)](security_audit/FINAL_READINESS_REPORT.md)
 [![Tests](https://img.shields.io/badge/tests-no%20test%20modules-lightgrey)](run_tests.py)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![Status](https://img.shields.io/badge/status-staging--ready-yellow)](security_audit/FINAL_READINESS_REPORT.md)
@@ -95,7 +95,7 @@ University-bot/
 ```
 
 ### 🛡️ امنیت و آدیت (Security Audit)
-این پروژه یک مأموریت امنیتی **فازبندی‌شده (Phases 0–17)** را کامل طی کرده است. تمام اسناد و شواهد در پوشه [`security_audit/`](security_audit/) قرار دارد. **گزارش کامل و یکپارچه:** [`SECURITY_REPORT.md`](security_audit/SECURITY_REPORT.md)
+این مخزن شامل مستندات یک بررسی امنیتی با محدوده مشخص است؛ موارد خارج از محدوده و محدودیت‌های اعتبارسنجی نیز در گزارش ثبت شده‌اند. اسناد در پوشه [`security_audit/`](security_audit/) قرار دارند. **گزارش:** [`SECURITY_REPORT.md`](security_audit/SECURITY_REPORT.md)
 
 - **وضعیت:** ✅ **READY FOR STAGING (open items documented)**
 - **تست‌ها:** در نسخهٔ عمومی فعلی پوشهٔ `tests/` و ماژول تست وجود ندارد؛ بنابراین نتیجهٔ آزمون فعلی قابل گزارش نیست. اجرای `run_tests.py` در نبود تست باید با کد غیرصفر متوقف شود.
@@ -171,7 +171,7 @@ DATABASE_ENCRYPTION_KEY=
 > ⚠️ **Never commit `.env`.** It is listed in `.gitignore`.
 
 ### 🛡️ Security Audit (Phases 0–17)
-This project completed a phased security mission. All evidence is in [`security_audit/`](security_audit/). **Full consolidated report:** [`SECURITY_REPORT.md`](security_audit/SECURITY_REPORT.md)
+This repository includes documentation of a scoped security review. Out-of-scope components and validation limitations are disclosed in [`security_audit/`](security_audit/). **Report:** [`SECURITY_REPORT.md`](security_audit/SECURITY_REPORT.md)
 - **Status:** ✅ **READY FOR STAGING (open items documented)**
 - **Tests:** no test modules are present in the current public tree (removed in commit `7412370`). Historical test counts are not reproducible from this checkout.
 - **Bandit:** historical evidence reports 0 findings across 1,351 LOC; not rerun in this review.
