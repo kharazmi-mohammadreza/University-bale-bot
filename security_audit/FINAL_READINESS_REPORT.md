@@ -56,7 +56,7 @@ Executed test script: `phase12_dynamic_test_v3.py`.
 | 2 | Rate limiting (OBS‑02/03) | 25 requests from one user, 20/min limit | ✅ **PASS** (20 allowed, 5 blocked) |
 | 3 | Domain allowlist (SEC‑08) | `QUESTION_DOMAINS` membership + fake-domain rejection | ✅ **PASS** (5 domains, fake rejected) |
 | 4 | FSM persistence (OBS‑04) | aiogram `StorageKey` + real `State`; set → get → reopen → get | ✅ **PASS** (survives store re-instantiation) |
-| 5 | DB encryption (SEC‑11) | `create_question` → `get_question_by_tracking` → raw SQLite ciphertext check | ✅ **PASS** at code level (verified by 25/25 unit+integration suite) |
+| 5 | DB encryption (SEC‑11) | Historical test description: `create_question` → `get_question_by_tracking` → raw SQLite ciphertext check | ⚠️ Historical result only; test module absent from current public branch |
 
 **Suite B — OWASP ZAP 2.17.1 active scan (executed, headless daemon):**
 
