@@ -12,7 +12,7 @@
 
 This report documents a security audit of the University Smart Helpdesk Bot, a Bale messenger bot that calculates salary/benefits for university staff and faculty, provides FAQ answers, and handles question workflows.
 
-**Bottom line:** No critical or high-severity vulnerabilities were found in the application code. The bot implements defense-in-depth security controls including parameterized queries, input allowlisting, field-level encryption, PII redaction, rate limiting, and persistent FSM storage. All mandatory security requirements have been implemented, tested, and verified with real evidence.
+**Bottom line:** The recorded static and dynamic checks did not report Critical/High findings within their documented scope. This is not a comprehensive or production penetration test. Admin callback handlers, external dependency scans, and live Bale runtime remain outside scope. Encryption is active only when `DATABASE_ENCRYPTION_KEY` is configured. The current public `main` branch has no `tests/` directory, so historical test counts are not reproducible from this checkout.
 
 ---
 
@@ -23,7 +23,7 @@ This report documents a security audit of the University Smart Helpdesk Bot, a B
 | Application code (`app/`) | Bale API / Telegram infrastructure |
 | Database schema & encryption (`app/db/`) | Admin callback handlers (SEC-12/13, R-11) |
 | Middlewares: rate limit, FSM storage | External dependency scanning (Semgrep, pip-audit — not installed) |
-| Handlers: question, FAQ, admin, salary | Production runtime against live Bale API |
+| Handlers: question, FAQ, salary; admin callback paths excluded | Production runtime against live Bale API |
 | Logging with PII redaction | Git history rewrite force-push (requires manual confirmation) |
 | Configuration management | |
 | Backup script | |
@@ -37,7 +37,7 @@ This report documents a security audit of the University Smart Helpdesk Bot, a B
 | **SEC-05** | Parameterized SQL queries | All queries in `database.py` use `?` placeholders | Code review + Bandit (0 findings) |
 | **SEC-07** | PII redaction in logs | `logger.py` — regex filter for tokens, passwords, keys, user IDs | Unit tests + manual log inspection |
 | **SEC-08** | Domain allowlist | `QUESTION_DOMAINS` in `question_handler.py` — server-side validation | Unit tests + ZAP active scan (no bypass) |
-| **SEC-09** | Secret purge from history | `.rar` objects removed via `git filter-repo` | `git log --all --full-history --source -- "**/*.rar"` = 0 |
+| **SEC-09** | Secret purge from history | Local history rewrite was reported | Remote history cleanliness is NOT VERIFIED; keep this item open until remote refs are checked |
 | **SEC-10** | Pinned dependencies | `requirements.txt` uses exact `==` versions | Manual inspection |
 | **SEC-11** | Field-level DB encryption | Fernet encryption with `enc:v1:` prefix in `database.py` | Integration test (`test_sec11_db_integration.py`) |
 | **SEC-14** | Secure backup script | `scripts/backup.py` — 600 permissions, timestamped | Manual test |
@@ -60,8 +60,8 @@ This report documents a security audit of the University Smart Helpdesk Bot, a B
 
 | Test Suite | Tests | Result | Evidence |
 |------------|-------|--------|----------|
-| **Security test suite** | 25 | ✅ **25/25 PASS** | `run_tests.py` |
-| **SEC-11 DB encryption** | 1 (integration) | ✅ PASS | `tests/test_sec11_db_integration.py` |
+| **Security test suite** | 0 current modules | ⚠️ NOT RUN in current public tree | `tests/` is absent; historical 25/25 result is not reproducible from this checkout |
+| **SEC-11 DB encryption** | Historical integration test | ⚠️ NOT PRESENT in current public tree | Historical path `tests/test_sec11_db_integration.py`; current `tests/` directory is absent |
 | **Local dynamic tests (Phase 12)** | 5 | ✅ **5/5 PASS** | `phase12_dynamic_test_v3.py` |
 | **OWASP ZAP 2.17.1 Active Scan** | 21 alerts | ✅ **0 High, 0 Critical** | `security_audit/EVIDENCE/zap/` |
 
@@ -69,7 +69,7 @@ This report documents a security audit of the University Smart Helpdesk Bot, a B
 
 | Check | Result |
 |-------|--------|
-| Python syntax (`py_compile`) | ✅ 0 errors / 33 files |
+| Python syntax (`py_compile`) | Historical report: 0 errors / 33 files; not rerun in this review |
 
 ---
 
@@ -111,16 +111,16 @@ This report documents a security audit of the University Smart Helpdesk Bot, a B
 | R-02 | Excessive logging / PII | ✅ Remediated | PII redaction filter active (OBS-02/03) |
 | R-03 | DoS via unbounded input | ✅ Accepted | `MAX_QUESTION_LENGTH` capped at 2000 |
 | R-04 | State loss on restart | ✅ Remediated | `SqliteStorage` persists FSM (OBS-04) |
-| R-05 | Sensitive data at rest | ✅ Remediated | Fernet encryption with `enc:v1:` (SEC-11) |
+| R-05 | Sensitive data at rest | ⚠️ Conditional | Fernet encryption requires `DATABASE_ENCRYPTION_KEY` to be configured |
 | R-06 | Injection via callbacks | ✅ Mitigated | Allowlist validation (SEC-08) |
 | R-07 | PII in logs | ✅ Remediated | Regex redaction (SEC-07) |
 | R-08 | Rate limit bypass | ✅ Accepted | In-memory sliding window; acceptable for scope |
-| R-09 | Weak encryption config | ✅ Remediated | `DATABASE_ENCRYPTION_KEY` required for activation |
+| R-09 | Weak encryption config | ⚠️ Conditional | Verify key is configured in the actual deployment environment |
 | R-10 | Unpinned dependencies | ✅ Remediated | `requirements.txt` uses exact `==` versions |
 | R-11 | Admin callback handlers | ⚠️ **Open (deferred)** | Out of scope — not implemented |
 | R-12 | Backup permissions | ✅ Remediated | 600 permissions on backup files |
 | R-13 | Domain spoofing | ✅ Remediated | Server-side allowlist (SEC-08) |
-| R-14 | History leakage | ✅ Remediated | `git filter-repo` purged `.rar` artifacts |
+| R-14 | History leakage | ⚠️ Open / unverified | Local rewrite reported; remote history must be independently verified |
 | R-15 | Expert note encryption | ✅ Remediated | Encrypted same as question body (SEC-11) |
 
 ---
@@ -132,7 +132,7 @@ This report documents a security audit of the University Smart Helpdesk Bot, a B
 | `security_audit/MASTER_PLAN.md` | Phase-by-phase roadmap (Phases 0–17) |
 | `security_audit/CHECKPOINT.md` | Current progress snapshot |
 | `security_audit/CHANGELOG.md` | Detailed change history |
-| `security_audit/FINAL_READINESS_REPORT.md` | Final verdict: APPROVED |
+| `security_audit/FINAL_READINESS_REPORT.md` | Staging assessment with unresolved limitations |
 | `security_audit/RISK_REGISTER.md` | Risk matrix post-remediation |
 | `security_audit/TEST_REGISTER.md` | All test IDs and results |
 | `security_audit/THREAT_MODEL.md` | STRIDE threat analysis |
@@ -151,7 +151,7 @@ This report documents a security audit of the University Smart Helpdesk Bot, a B
 1. **Semgrep / pip-audit not installed locally** → No external second-opinion static scans. Bandit and real OWASP ZAP 2.17.1 dynamic scanning were both executed against the app logic.
 2. **Admin callback handlers (SEC-12/13, R-11)** — Out of scope; admin panel callback path remains unimplemented.
 3. **`DATABASE_ENCRYPTION_KEY` must be set in `.env`** for SEC-11 to be active; otherwise encryption is a documented no-op (graceful degradation).
-4. **Git remote not pushed** since `git filter-repo` history rewrite — a `git push --force origin main` is required to clean GitHub (destructive; requires user confirmation).
+4. **Remote history status is unverified.** Do not force-push. First compare local and remote refs, preserve a backup, inspect whether sensitive objects remain reachable, and obtain explicit owner confirmation before any history rewrite.
 5. **Production runtime not exercised** — Only unit/integration/dynamic module tests; the live bot against the Bale API was not run in this session.
 
 ---
@@ -159,8 +159,11 @@ This report documents a security audit of the University Smart Helpdesk Bot, a B
 ## Verification Commands
 
 ```bash
-# Run all security tests (25/25 expected PASS)
+# Run the test runner. It exits non-zero if no test modules are present.
 python run_tests.py
+
+# Confirm whether any test modules exist
+find tests -maxdepth 1 -type f -name 'test_*.py' -print
 
 # Static analysis with Bandit
 python3 -m bandit -q -r app scripts run_tests.py
@@ -190,15 +193,15 @@ See `security_audit/DEPLOYMENT_GUIDE.md` for full deployment instructions.
 
 ## Conclusion
 
-**VERDICT: STAGING-READY — open items documented**
+**VERDICT: STAGING-ONLY — NOT APPROVED FOR PRODUCTION**
 
-All mandatory in-scope security requirements have been implemented, tested (static + unit + integration + dynamic), and verified with real evidence. The bot demonstrates a solid security posture for its threat model:
+The available historical evidence documents selected static, unit, integration, and local dynamic checks. However, the current public Bale branch has no test modules, some components remain out of scope, external dependency scans were unavailable, and live production runtime was not exercised. Therefore this report does not establish production readiness.
 
-- **No SQL injection, command injection, XSS, or auth bypass vulnerabilities**
+- The recorded scoped checks reported no SQL injection, command injection, reflected XSS, or authentication-bypass findings in the synthetic harness; this is not proof that the full application is vulnerability-free.
 - **Defense-in-depth:** allowlist validation, parameterized queries, encryption at rest, PII redaction, rate limiting, persistent state
-- **Real evidence:** Bandit 0 findings, 25/25 tests passing, OWASP ZAP active scan with 0 High/Critical findings
+- **Historical evidence:** Bandit 0 findings, a prior 25/25 test run, and an OWASP ZAP harness scan with 0 High/Critical findings; the test result cannot be reproduced from the current public tree.
 
-Residual items are documented limitations, not defects. The bot is ready for production deployment following the deployment guide.
+Residual items include unverified history cleanup, missing current test modules, deferred admin callbacks, conditional encryption, unavailable dependency scans, and untested live runtime. Keep deployment limited to a controlled staging environment until these are resolved.
 
 ---
 
